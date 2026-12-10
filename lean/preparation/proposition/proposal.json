@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime $p>3$, define the double character sum by",
+      "id": "prime-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime], 3 < p →\n    Int.ModEq 16 (ChenSunTarget.doubleSum p) (ChenSunTarget.originalResidue p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_p=\\sum_{j=1}^{n}\\sum_{k=1}^{n}\\left(\\frac{j^2+jk}{p}\\right).",
+      "id": "double-sum",
+      "lean_fragment": "def ChenSunTarget.doubleSum (p : ℕ) [Fact p.Prime] : ℤ :=\n  ∑ j ∈ Finset.Icc 1 ((p - 1) / 2), ∑ k ∈ Finset.Icc 1 ((p - 1) / 2),\n    legendreSym p ((j : ℤ) ^ 2 + (j : ℤ) * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p>3$ be a prime and $n=(p-1)/2$. The notation $\\left(\\frac{a}{p}\\right)$ denotes the integer-valued Legendre symbol. For $p\\equiv3\\pmod4$, let $h(-p)$ be the ideal class number of the imaginary quadratic field $\\mathbb{Q}(\\sqrt{-p})$, using its ring of integers.",
+      "id": "imaginary-class-number",
+      "lean_fragment": "instance ChenSunTarget.prime_numberField (p : ℕ) [Fact p.Prime]\n    [Fact (p % 4 = 3)] : NumberField (ChenSunTarget.Field p) :=\n  NumberField.of_module_finite ℚ _\n\n/-- The class number of the ring of integers of Q(sqrt(-p)). -/\nnoncomputable abbrev ChenSunTarget.imaginaryClassNumber (p : ℕ) [Fact p.Prime]\n    [Fact (p % 4 = 3)] : ℕ := NumberField.classNumber (ChenSunTarget.Field p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4\\bigl(1-(-1)^{(p-1)/8}\\bigr), & p\\equiv1\\pmod8,\\\\",
+      "id": "residue-one",
+      "lean_fragment": "  if p % 8 = 1 then 4 * (1 - (-1 : ℤ) ^ ((p - 1) / 8)) else",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-2, & p\\equiv5\\pmod8,\\\\",
+      "id": "residue-five",
+      "lean_fragment": "  if p % 8 = 5 then -2 else",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p+1-(-1)^{(h(-p)-1)/2}h(-p), & p\\equiv3\\pmod8,\\\\",
+      "id": "residue-three",
+      "lean_fragment": "  if h4 : p % 4 = 3 then\n    letI : Fact (p % 4 = 3) := ⟨h4⟩\n    let h := ChenSunTarget.imaginaryClassNumber p\n    (if p % 8 = 3 then (p : ℤ) + 1 else 2) - (-1 : ℤ) ^ ((h - 1) / 2) * h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2-(-1)^{(h(-p)-1)/2}h(-p), & p\\equiv7\\pmod8",
+      "id": "residue-seven",
+      "lean_fragment": "noncomputable def ChenSunTarget.originalResidue (p : ℕ) [Fact p.Prime] : ℤ :=\n  if p % 8 = 1 then 4 * (1 - (-1 : ℤ) ^ ((p - 1) / 8)) else\n  if p % 8 = 5 then -2 else\n  if h4 : p % 4 = 3 then\n    letI : Fact (p % 4 = 3) := ⟨h4⟩\n    let h := ChenSunTarget.imaginaryClassNumber p\n    (if p % 8 = 3 then (p : ℤ) + 1 else 2) - (-1 : ℤ) ^ ((h - 1) / 2) * h\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nd_p\\equiv\n\\begin{cases}\n4\\bigl(1-(-1)^{(p-1)/8}\\bigr), & p\\equiv1\\pmod8,\\\\\n-2, & p\\equiv5\\pmod8,\\\\\np+1-(-1)^{(h(-p)-1)/2}h(-p), & p\\equiv3\\pmod8,\\\\\n2-(-1)^{(h(-p)-1)/2}h(-p), & p\\equiv7\\pmod8\n\\end{cases}\n\\pmod{16}.\n$$",
+      "id": "congruence-modulus",
+      "lean_fragment": "  ∀ (p : ℕ) [Fact p.Prime], 3 < p →\n    Int.ModEq 16 (ChenSunTarget.doubleSum p) (ChenSunTarget.originalResidue p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4b1ddaa69eca7dc29f2bee29a1a5f660a7aa5196",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the complete modulus-sixteen congruence for every prime above three, including both closed summation intervals and all four residue formulas.",
+      "credit": "Deyi Chen and Zhi-Wei Sun posed Conjecture 1.1. TrureTuring records a complete formal proof in the fixed declaration ChenSunDoubleCharacter.full_original.",
+      "motivation": "The conjecture refines the authors’ modulo-four evaluation of the inclusive double Legendre-symbol sum and relates two of its residue classes to imaginary-quadratic ideal class numbers.",
+      "statement": "For every prime $p>3$, define the double character sum by\n\n$$\nd_p=\\sum_{j=1}^{n}\\sum_{k=1}^{n}\\left(\\frac{j^2+jk}{p}\\right).\n$$\n\nProve the following congruence in all four residue classes of $p$ modulo $8$.\n\n$$\nd_p\\equiv\n\\begin{cases}\n4\\bigl(1-(-1)^{(p-1)/8}\\bigr), & p\\equiv1\\pmod8,\\\\\n-2, & p\\equiv5\\pmod8,\\\\\np+1-(-1)^{(h(-p)-1)/2}h(-p), & p\\equiv3\\pmod8,\\\\\n2-(-1)^{(h(-p)-1)/2}h(-p), & p\\equiv7\\pmod8\n\\end{cases}\n\\pmod{16}.\n$$",
+      "title": "Chen–Sun Conjecture 1.1 on the double Legendre-symbol sum modulo sixteen"
+    },
+    "zh": {
+      "contribution": "冻结目标量化所有大于三的素数，保留两个闭区间的求和上下限、四个剩余类和整数环的理想类数。",
+      "credit": "Deyi Chen 与孙智伟提出猜想 1.1。TrureTuring 的固定声明 ChenSunDoubleCharacter.full_original 给出完整的形式化证明。",
+      "motivation": "这道猜想把作者对二重勒让德符号和的模四结论加强到模十六，并将其中两个剩余类与虚二次数域的理想类数相联。",
+      "statement": "对每个素数 $p>3$，定义二重特征和\n\n$$\nd_p=\\sum_{j=1}^{n}\\sum_{k=1}^{n}\\left(\\frac{j^2+jk}{p}\\right).\n$$\n\n证明下列同余式在 $p$ 模 $8$ 的四个剩余类中均成立。\n\n$$\nd_p\\equiv\n\\begin{cases}\n4\\bigl(1-(-1)^{(p-1)/8}\\bigr), & p\\equiv1\\pmod8,\\\\\n-2, & p\\equiv5\\pmod8,\\\\\np+1-(-1)^{(h(-p)-1)/2}h(-p), & p\\equiv3\\pmod8,\\\\\n2-(-1)^{(h(-p)-1)/2}h(-p), & p\\equiv7\\pmod8\n\\end{cases}\n\\pmod{16}.\n$$",
+      "title": "Chen–Sun 猜想 1.1：二重勒让德符号和的模 16 同余"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091333-A2D7-ChenSunDoubleCharacterMod16",
+  "review_scope": {
+    "boundary_cases": "The bounds include both endpoints and all ordered pairs. The strict cutoff admits p = 5 and excludes p = 3. The final fallback is unreachable for primes above three.",
+    "correspondence": {
+      "conclusion": "Assert Int.ModEq 16 between the integer double sum and the prescribed residue in each of the four odd classes modulo eight.",
+      "correspondence": "The two Finset.Icc ranges and legendreSym reproduce (1.8). The nested guards produce the rows one, five, three and seven of (1.11) with the same signs and offsets.",
+      "definitions": "The sum uses integer Legendre symbols and both inclusive intervals from 1 to (p − 1)/2. The class number is the ideal class number of the ring of integers of Q(sqrt(−p)).",
+      "hypotheses": "Quantify over all natural primes strictly greater than three. Remainder three modulo four is a local condition in the two class-number branches.",
+      "reviewer": "site-review-kQusD4JK2C5wlmU0vxCWHvQURSLVkkBzobrjFPYma34",
+      "scope": "The target covers all of Conjecture 1.1. The paper’s modulo-four theorem and the integrality question for the determinant coefficient are distinct statements.",
+      "source_statement": "Deyi Chen and Zhi-Wei Sun, arXiv:2409.08213v4, §1 p. 4, Conjecture 1.1 and equation (1.11). Definitions occur in (1.8) and immediately after (1.5)."
+    },
+    "dependencies": "The target imports Mathlib for its finite sums, Legendre symbol, integer congruence, quadratic algebra and number-field class number. The separately pinned upstream proof supplies the positive result.",
+    "domains": "The prime, indices, class number and exponents are natural numbers. The sum, signed residues and congruence live in the integers. The class-number field is quadratic over the rationals.",
+    "nonvacuity": "The primes 17, 5, 11 and 7 respectively witness the four residue predicates with p > 3.",
+    "preparer": "site-publication-4b1ddaa69eca7dc29f2bee29a1a5f660a7aa5196",
+    "reviewer": "site-review-kQusD4JK2C5wlmU0vxCWHvQURSLVkkBzobrjFPYma34",
+    "source_sha256": "05cd81db4bc66730cc173a4fb8c8d80f2a0f4204658ac4f09494a2f21581f1ea",
+    "target_digest": "e48f05d32cd2211d6da2a4bcfa097e195128d341f090e4a772dd4a69b6f93c1d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Deyi Chen",
+      "Zhi-Wei Sun"
+    ],
+    "locator": "arXiv:2409.08213v4, §1, p. 4, Conjecture 1.1, equation (1.11). The sum is defined on p. 3 in (1.8), and h(−p) is defined on p. 2 after (1.5).",
+    "path": "README.md",
+    "prior_credit": "Deyi Chen and Zhi-Wei Sun posed Conjecture 1.1 and established its modulo-four predecessor in Theorem 1.3. TrureTuring’s fixed declaration D5.S3.Arith.CharacterSums.ChenSunDoubleCharacter.full_original proves the complete four-branch assertion with the actual imaginary-quadratic class number. The archived evidence records a successful scoped build and the Blueprint marks the declaration as machine-checked. Lean4Human target admission and proof verification remain pending.",
+    "revision": "4b1ddaa69eca7dc29f2bee29a1a5f660a7aa5196",
+    "sha256": "05cd81db4bc66730cc173a4fb8c8d80f2a0f4204658ac4f09494a2f21581f1ea"
+  },
+  "source_digest": "05cd81db4bc66730cc173a4fb8c8d80f2a0f4204658ac4f09494a2f21581f1ea",
+  "sources": {
+    "README.md": {
+      "sha256": "05cd81db4bc66730cc173a4fb8c8d80f2a0f4204658ac4f09494a2f21581f1ea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Equation (1.8), with both summation bounds inclusive. -/\ndef ChenSunTarget.doubleSum (p : ℕ) [Fact p.Prime] : ℤ :=\n  ∑ j ∈ Finset.Icc 1 ((p - 1) / 2), ∑ k ∈ Finset.Icc 1 ((p - 1) / 2),\n    legendreSym p ((j : ℤ) ^ 2 + (j : ℤ) * k)\n\n/-- The generator of the quadratic field for p congruent to 3 modulo 4\nsatisfies X² - X + (p+1)/4 = 0. These carrier definitions follow\nTrureTuring's QuadraticOrderMaximal.lean. -/\ndef ChenSunTarget.orderA (p : ℕ) : ℤ := (-(p : ℤ) - 1) / 4\n\nabbrev ChenSunTarget.Field (p : ℕ) :=\n  QuadraticAlgebra ℚ (ChenSunTarget.orderA p : ℚ) ((1 : ℤ) : ℚ)\n\ntheorem ChenSunTarget.order_discr (p : ℕ) [Fact (p % 4 = 3)] :\n    QuadraticAlgebra.discr (ChenSunTarget.orderA p) 1 = -(p : ℤ) := by\n  have hp4 : (p : ℤ) % 4 = 3 := by exact_mod_cast (Fact.out : p % 4 = 3)\n  simp only [QuadraticAlgebra.discr_def, one_pow, ChenSunTarget.orderA]\n  omega\n\ninstance ChenSunTarget.nonsquare_discr (p : ℕ) [Fact p.Prime] [Fact (p % 4 = 3)] :\n    Fact (¬ IsSquare (QuadraticAlgebra.discr (ChenSunTarget.orderA p : ℚ) (1 : ℚ))) := by\n  constructor\n  rw [show (1 : ℚ) = ((1 : ℤ) : ℚ) by norm_num,\n    QuadraticAlgebra.discr_intCast, ChenSunTarget.order_discr]\n  intro h\n  have hp : (0 : ℚ) < p := by exact_mod_cast (Fact.out : p.Prime).pos\n  have := h.nonneg\n  push_cast at this\n  linarith\n\ninstance ChenSunTarget.nonsquare_discr_intCast (p : ℕ) [Fact p.Prime]\n    [Fact (p % 4 = 3)] :\n    Fact (¬ IsSquare (QuadraticAlgebra.discr (ChenSunTarget.orderA p : ℚ) ((1 : ℤ) : ℚ))) := by\n  simpa only [Int.cast_one] using ChenSunTarget.nonsquare_discr p\n\ninstance ChenSunTarget.prime_numberField (p : ℕ) [Fact p.Prime]\n    [Fact (p % 4 = 3)] : NumberField (ChenSunTarget.Field p) :=\n  NumberField.of_module_finite ℚ _\n\n/-- The class number of the ring of integers of Q(sqrt(-p)). -/\nnoncomputable abbrev ChenSunTarget.imaginaryClassNumber (p : ℕ) [Fact p.Prime]\n    [Fact (p % 4 = 3)] : ℕ := NumberField.classNumber (ChenSunTarget.Field p)\n\n/-- The four values in (1.11). Every prime greater than 3 lies in one of these branches. -/\nnoncomputable def ChenSunTarget.originalResidue (p : ℕ) [Fact p.Prime] : ℤ :=\n  if p % 8 = 1 then 4 * (1 - (-1 : ℤ) ^ ((p - 1) / 8)) else\n  if p % 8 = 5 then -2 else\n  if h4 : p % 4 = 3 then\n    letI : Fact (p % 4 = 3) := ⟨h4⟩\n    let h := ChenSunTarget.imaginaryClassNumber p\n    (if p % 8 = 3 then (p : ℤ) + 1 else 2) - (-1 : ℤ) ^ ((h - 1) / 2) * h\n  else 0\n\n/-- Chen and Sun, Conjecture 1.1 of arXiv:2409.08213v4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime], 3 < p →\n    Int.ModEq 16 (ChenSunTarget.doubleSum p) (ChenSunTarget.originalResidue p)\n",
+    "state": "preparing",
+    "target_digest": "e48f05d32cd2211d6da2a4bcfa097e195128d341f090e4a772dd4a69b6f93c1d"
+  },
+  "target_id": "proposition"
+}
