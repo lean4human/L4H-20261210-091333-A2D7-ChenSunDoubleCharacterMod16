@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091333-A2D7-ChenSunDoubleCharacterMod16",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime $p>3$, define the double character sum by\n\n$$\nd_p=\\sum_{j=1}^{n}\\sum_{k=1}^{n}\\left(\\frac{j^2+jk}{p}\\right).\n$$\n\nProve the following congruence in all four residue classes of $p$ modulo $8$.\n\n$$\nd_p\\equiv\n\\begin{cases}\n4\\bigl(1-(-1)^{(p-1)/8}\\bigr), & p\\equiv1\\pmod8,\\\\\n-2, & p\\equiv5\\pmod8,\\\\\np+1-(-1)^{(h(-p)-1)/2}h(-p), & p\\equiv3\\pmod8,\\\\\n2-(-1)^{(h(-p)-1)/2}h(-p), & p\\equiv7\\pmod8\n\\end{cases}\n\\pmod{16}.\n$$",
+          "title": "Chen–Sun Conjecture 1.1 on the double Legendre-symbol sum modulo sixteen",
+          "value": "The conjecture refines the modulo-four evaluation of the double Legendre-symbol sum to modulo sixteen and connects its two imaginary-quadratic cases to the class number. The paper uses the conjecture to ensure integrality of a coefficient in a determinant identity."
+        },
+        "zh": {
+          "statement": "对每个素数 $p>3$，定义二重特征和\n\n$$\nd_p=\\sum_{j=1}^{n}\\sum_{k=1}^{n}\\left(\\frac{j^2+jk}{p}\\right).\n$$\n\n证明下列同余式在 $p$ 模 $8$ 的四个剩余类中均成立。\n\n$$\nd_p\\equiv\n\\begin{cases}\n4\\bigl(1-(-1)^{(p-1)/8}\\bigr), & p\\equiv1\\pmod8,\\\\\n-2, & p\\equiv5\\pmod8,\\\\\np+1-(-1)^{(h(-p)-1)/2}h(-p), & p\\equiv3\\pmod8,\\\\\n2-(-1)^{(h(-p)-1)/2}h(-p), & p\\equiv7\\pmod8\n\\end{cases}\n\\pmod{16}.\n$$",
+          "title": "Chen–Sun 猜想 1.1：二重勒让德符号和的模 16 同余",
+          "value": "该猜想将二重勒让德符号和的模 4 同余加强为模 16 的同余，并将虚二次数域对应的两个分支与类数联系起来。原论文利用该猜想保证一条行列式恒等式中的系数为整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Deyi Chen",
+          "Zhi-Wei Sun"
+        ],
+        "locator": "arXiv:2409.08213v4, §1, p. 4, Conjecture 1.1, equation (1.11). The sum is defined on p. 3 in (1.8), and h(−p) is defined on p. 2 after (1.5).",
+        "path": "README.md",
+        "prior_credit": "Deyi Chen and Zhi-Wei Sun posed Conjecture 1.1 and established its modulo-four predecessor in Theorem 1.3. TrureTuring’s fixed declaration D5.S3.Arith.CharacterSums.ChenSunDoubleCharacter.full_original proves the complete four-branch assertion with the actual imaginary-quadratic class number. The archived evidence records a successful scoped build and the Blueprint marks the declaration as machine-checked. Lean4Human target admission and proof verification remain pending.",
+        "revision": "4b1ddaa69eca7dc29f2bee29a1a5f660a7aa5196",
+        "sha256": "05cd81db4bc66730cc173a4fb8c8d80f2a0f4204658ac4f09494a2f21581f1ea"
+      },
+      "state": "preparing",
+      "target_digest": "e48f05d32cd2211d6da2a4bcfa097e195128d341f090e4a772dd4a69b6f93c1d"
+    }
+  }
 }
