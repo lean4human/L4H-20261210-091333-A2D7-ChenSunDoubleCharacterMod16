@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound excludes 2 and 3. Oddness follows for all admissible p, so the four odd residues modulo eight exhaust the domain.",
+      "clause": "prime-domain",
+      "conclusion": "For every admissible p, the target asserts the positive modulo-sixteen congruence between the stated sum and residue.",
+      "definitions": "Fact p.Prime supplies ordinary natural-number primality. The comparison 3 < p is the written strict bound.",
+      "dependencies": "Mathlib supplies natural primality and the integer congruence relation used at the head of the target.",
+      "hypotheses": "The Lean binder requires primality before the implication and imposes only 3 < p as an additional antecedent.",
+      "nonvacuity": "The hypothesis holds already at p = 5. The example p = 3 in Remark 1.3 is outside this quantified range.",
+      "quantifiers": "Both statements range universally over natural primes p and impose the strict cutoff p > 3.",
+      "scope_and_credit": "This quantifier belongs to Chen and Sun’s Conjecture 1.1. Theorem 1.3 uses the wider odd-prime domain for a modulus-four statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finset.Icc includes 1 and n in both coordinates. The definition includes diagonal pairs and gives them the same summand.",
+      "clause": "double-sum",
+      "conclusion": "Both nested sums return the integer d_p that occupies the left argument of the modulo-sixteen congruence.",
+      "definitions": "The upper limit n is (p − 1)/2. The numerator of the Legendre symbol is j squared plus j times k and its denominator is p.",
+      "dependencies": "Mathlib BigOperators, Finset.Icc and legendreSym supply the finite integer sum over the two inclusive intervals.",
+      "hypotheses": "The prime hypothesis supplies the prime modulus for legendreSym and ensures that (p − 1)/2 is an exact integer.",
+      "nonvacuity": "The least admissible prime p = 5 gives n = 2, hence four ordered pairs in the written sum.",
+      "quantifiers": "For each admissible prime, the sum uses all ordered pairs of natural indices from 1 through n in both coordinates.",
+      "scope_and_credit": "The summand and limits come from equation (1.8), which Conjecture 1.1 uses for every prime in its stated range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The class number is a positive odd integer in this range, so the natural subtraction and division in (h − 1)/2 are exact.",
+      "clause": "imaginary-class-number",
+      "conclusion": "The natural class number supplies both the sign exponent (h − 1)/2 and the class-number factor in the signed integer correction.",
+      "definitions": "The quadratic generator satisfies X² − X + (p + 1)/4 = 0 with discriminant −p. Its field is rationally isomorphic to Q(sqrt(−p)), and NumberField.classNumber uses its ring of integers.",
+      "dependencies": "The frozen target uses Mathlib QuadraticAlgebra and NumberField.classNumber. The fixed TrureTuring field equivalence and ring-of-integers identification document the chosen carrier.",
+      "hypotheses": "The dependent conditional supplies Fact (p % 4 = 3). Together with primality it supports the nonsquare discriminant and the number field structure.",
+      "nonvacuity": "The residue-seven prime p = 7 meets the class-number guard and the strict cutoff, so the quadratic-field definition is used.",
+      "quantifiers": "For every permitted prime with p congruent to 3 modulo 4, the two applicable rows use its specific ideal class number.",
+      "scope_and_credit": "The paper defines h(−p) immediately after (1.5). The field and ideal class number carry that definition into both rows of (1.11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sign exponent can have either parity. Even exponent gives zero and odd exponent gives eight as integer representatives.",
+      "clause": "residue-one",
+      "conclusion": "The first residue is 4(1 − (−1)^((p − 1)/8)), which serves as the right argument of the modulo-sixteen congruence.",
+      "definitions": "The integer term is four times one minus the sign from base −1 and natural exponent (p − 1)/8.",
+      "dependencies": "The guard and exponent use natural remainders and division. The base, product and subtraction are operations on integers.",
+      "hypotheses": "Under p % 8 = 1, the natural difference p − 1 is a multiple of eight, so division by eight gives the stated exponent.",
+      "nonvacuity": "The admissible primes 17 and 41 both enter this row and exhibit the two parities of its exponent.",
+      "quantifiers": "The first conditional supplies the claimed value for each admissible prime congruent to 1 modulo 8.",
+      "scope_and_credit": "This is the first row of Chen and Sun’s equation (1.11), whose residue is part of the same universal assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest permitted prime p = 5 lies in this row. The signed representative −2 is preserved in the Lean expression.",
+      "clause": "residue-five",
+      "conclusion": "The target asserts that d_p is congruent to the integer −2 modulo 16 for every prime in this class.",
+      "definitions": "The value −2 is a signed integer representative, as required by the integer codomain of originalResidue.",
+      "dependencies": "The branch uses natural remainder to select the case and the integer literal −2 to produce the residue.",
+      "hypotheses": "The test p % 8 = 5 reaches this row because it is disjoint from the previous residue-one test.",
+      "nonvacuity": "The prime p = 5 witnesses this row, and the paper explicitly reports its sum d_5 = −2 in Remark 1.3.",
+      "quantifiers": "The second conditional applies to every admissible prime whose remainder modulo eight is five.",
+      "scope_and_credit": "This is the second row of equation (1.11), with the same residue and prime cutoff as the published conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The odd class number makes the exponent integral. The modulus-eight test fixes the p + 1 offset on this entire branch.",
+      "clause": "residue-three",
+      "conclusion": "The inner conditional returns p + 1 before subtracting (−1)^((h − 1)/2) times h, all in integer arithmetic.",
+      "definitions": "The odd-branch expression uses (p : ℤ) + 1 and subtracts the signed multiple of the assigned class number.",
+      "dependencies": "The class number and the exponent are natural, and the coercions of p and h supply the integer offset and product.",
+      "hypotheses": "Remainder three modulo eight excludes the first two tests and forces remainder three modulo four, supplying the local field hypothesis.",
+      "nonvacuity": "The admissible prime p = 11 reaches this row. The strict cutoff excludes the smaller prime p = 3 in the same residue class.",
+      "quantifiers": "The third displayed row applies for every admissible prime p congruent to three modulo eight.",
+      "scope_and_credit": "The offset p + 1 and the signed class-number correction reproduce the third row of Chen and Sun’s equation (1.11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Among odd residues modulo eight, seven is the remaining case when the first three cases fail. The outer zero fallback is unreachable.",
+      "clause": "residue-seven",
+      "conclusion": "The inner else therefore gives 2 − (−1)^((h − 1)/2) times h with the product taken before the subtraction.",
+      "definitions": "The fourth branch uses the integer offset 2 and the same class number and sign exponent as the residue-three branch.",
+      "dependencies": "A proof of primality entails oddness here, making the Lean conditional exhaustive on the declared domain.",
+      "hypotheses": "Remainder seven gives p % 4 = 3 and fails each equality test for the remainders one, five and three.",
+      "nonvacuity": "The prime p = 7 satisfies the cutoff and reaches the offset-two branch. The paper lists its value in Remark 1.3.",
+      "quantifiers": "Every admissible prime p congruent to seven modulo eight is governed by the fourth displayed row.",
+      "scope_and_credit": "The offset 2 and the common signed term reproduce the fourth row of equation (1.11), which uses the actual class number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each row uses modulus sixteen. The selected value may be negative, and integer congruence accepts it as a representative.",
+      "clause": "congruence-modulus",
+      "conclusion": "The paper’s single congruence with residue cases is asserted in the positive direction by wishpool_target_prop.",
+      "definitions": "Int.ModEq 16 compares the remainders of the integer d_p and selected residue modulo the positive integer sixteen.",
+      "dependencies": "The target is stated in Mathlib with Int.ModEq, the literal double sum and the class-number residue function.",
+      "hypotheses": "The proof obligation inherits the same prime and strict bound in all four rows. The branch tests only choose the residue formula.",
+      "nonvacuity": "At p = 5 the target compares the actual double sum with −2 modulo sixteen, giving an instance of the obligation.",
+      "quantifiers": "The single universally quantified congruence has one integer right-hand value selected by the residue of each prime.",
+      "scope_and_credit": "Chen and Sun gave the four-row assertion as Conjecture 1.1. Their own proved Theorem 1.3 gives the separate congruence modulo four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6f0c8215cab6b9c4570a66e4acf05b723290e5053afbdffeb4a95fd527a0183a",
+  "repository": "lean4human/L4H-20261210-091333-A2D7-ChenSunDoubleCharacterMod16",
+  "reviewer_operation": "site-review-kQusD4JK2C5wlmU0vxCWHvQURSLVkkBzobrjFPYma34",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the universal prime quantifier and strict cutoff, both inclusive summation ranges and the precise Legendre numerator, the imaginary quadratic ideal class number, all four residue formulas including signs and exponents, and their common modulus sixteen. Every obligation maps to exact frozen README and Target text. All admissible primes are odd and enter a stated branch.",
+  "source_digest": "05cd81db4bc66730cc173a4fb8c8d80f2a0f4204658ac4f09494a2f21581f1ea",
+  "target_id": "proposition"
+}
