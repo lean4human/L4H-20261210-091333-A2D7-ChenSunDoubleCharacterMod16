@@ -24,6 +24,30 @@
           "value": "该猜想将二重勒让德符号和的模 4 同余加强为模 16 的同余，并将虚二次数域对应的两个分支与类数联系起来。原论文利用该猜想保证一条行列式恒等式中的系数为整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds include both endpoints and all ordered pairs. The strict cutoff admits p = 5 and excludes p = 3. The final fallback is unreachable for primes above three.",
+        "correspondence": {
+          "conclusion": "Assert Int.ModEq 16 between the integer double sum and the prescribed residue in each of the four odd classes modulo eight.",
+          "correspondence": "The two Finset.Icc ranges and legendreSym reproduce (1.8). The nested guards produce the rows one, five, three and seven of (1.11) with the same signs and offsets.",
+          "definitions": "The sum uses integer Legendre symbols and both inclusive intervals from 1 to (p − 1)/2. The class number is the ideal class number of the ring of integers of Q(sqrt(−p)).",
+          "hypotheses": "Quantify over all natural primes strictly greater than three. Remainder three modulo four is a local condition in the two class-number branches.",
+          "reviewer": "site-review-kQusD4JK2C5wlmU0vxCWHvQURSLVkkBzobrjFPYma34",
+          "scope": "The target covers all of Conjecture 1.1. The paper’s modulo-four theorem and the integrality question for the determinant coefficient are distinct statements.",
+          "source_statement": "Deyi Chen and Zhi-Wei Sun, arXiv:2409.08213v4, §1 p. 4, Conjecture 1.1 and equation (1.11). Definitions occur in (1.8) and immediately after (1.5)."
+        },
+        "dependencies": "The target imports Mathlib for its finite sums, Legendre symbol, integer congruence, quadratic algebra and number-field class number. The separately pinned upstream proof supplies the positive result.",
+        "domains": "The prime, indices, class number and exponents are natural numbers. The sum, signed residues and congruence live in the integers. The class-number field is quadratic over the rationals.",
+        "evidence": {
+          "audit_sha256": "63e4dd1bc2b4f67ac57da71aa41ee85184b32e155b32189532936aa6dbcff518",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6f0c8215cab6b9c4570a66e4acf05b723290e5053afbdffeb4a95fd527a0183a"
+        },
+        "nonvacuity": "The primes 17, 5, 11 and 7 respectively witness the four residue predicates with p > 3.",
+        "preparer": "site-publication-4b1ddaa69eca7dc29f2bee29a1a5f660a7aa5196",
+        "reviewer": "site-review-kQusD4JK2C5wlmU0vxCWHvQURSLVkkBzobrjFPYma34",
+        "source_sha256": "05cd81db4bc66730cc173a4fb8c8d80f2a0f4204658ac4f09494a2f21581f1ea",
+        "target_digest": "e48f05d32cd2211d6da2a4bcfa097e195128d341f090e4a772dd4a69b6f93c1d"
+      },
       "source": {
         "authors": [
           "Deyi Chen",
@@ -35,7 +59,7 @@
         "revision": "4b1ddaa69eca7dc29f2bee29a1a5f660a7aa5196",
         "sha256": "05cd81db4bc66730cc173a4fb8c8d80f2a0f4204658ac4f09494a2f21581f1ea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e48f05d32cd2211d6da2a4bcfa097e195128d341f090e4a772dd4a69b6f93c1d"
     }
   }
